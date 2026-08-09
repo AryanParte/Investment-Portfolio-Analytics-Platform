@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portfolio.local/contracts/market-price-event.schema.json",
+  "title": "MarketPriceEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "eventType", "occurredAt", "price"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": { "const": "MARKET_PRICE_UPDATED" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["securityId", "symbol", "price", "currency", "observedAt", "source"],
+      "properties": {
+        "securityId": { "type": "string", "format": "uuid" },
+        "symbol": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "price": { "type": "number", "exclusiveMinimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "observedAt": { "type": "string", "format": "date-time" },
+        "source": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    }
+  }
+}
+

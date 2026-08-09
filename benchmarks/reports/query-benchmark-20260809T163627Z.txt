@@ -1,0 +1,43 @@
+timestamp_utc=20260809T163627Z
+raw_runs=1
+aggregate_runs=10
+host=Darwin Aryans-MacBook-Pro-4.local 25.5.0 Darwin Kernel Version 25.5.0: Tue Jun  9 22:19:21 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T8122 arm64
+docker_client=29.6.2 docker_server=29.6.2
+DROP TABLE
+CREATE TABLE
+ set_config 
+------------
+ 1
+(1 row)
+
+ set_config 
+------------
+ 10
+(1 row)
+
+ benchmark_securities 
+----------------------
+                  100
+(1 row)
+
+ benchmark_transactions 
+------------------------
+                   1000
+(1 row)
+
+ benchmark_prices 
+------------------
+              300
+(1 row)
+
+DELETE 0
+INSERT 0 30
+DO
+query_path,runs,mean_ms,median_ms,p95_ms
+aggregated,10,0.023,0.017,0.053
+raw,1,30.679,30.679,30.679
+ measured_improvement_percent 
+------------------------------
+                        99.93
+(1 row)
+

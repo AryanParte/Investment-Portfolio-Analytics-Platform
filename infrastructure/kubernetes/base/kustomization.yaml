@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: portfolio-platform
+resources:
+  - namespace.yaml
+  - infrastructure.yaml
+  - applications.yaml
+  - autoscaling.yaml
+configMapGenerator:
+  - name: portfolio-config
+    literals:
+      - POSTGRES_DB=portfolio
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+      - PORTFOLIO_DASHBOARD_ORIGIN=http://localhost:3000
+      - DASHBOARD_ORIGIN=http://localhost:3000
+      - MARKET_SIMULATOR_ENABLED=true
+      - MARKET_SIMULATOR_BATCH_SIZE=5
+  - name: postgres-migrations
+    files:
+      - migrations/001_initial_schema.sql
+      - migrations/002_demo_seed.sql
+secretGenerator:
+  - name: portfolio-db
+    literals:
+      - POSTGRES_USER=portfolio
+      - POSTGRES_PASSWORD=portfolio
+generatorOptions:
+  disableNameSuffixHash: true

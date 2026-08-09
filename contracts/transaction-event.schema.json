@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portfolio.local/contracts/transaction-event.schema.json",
+  "title": "TransactionEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "eventType", "occurredAt", "transaction"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": { "enum": ["TRANSACTION_SUBMITTED", "TRANSACTION_PROCESSED", "TRANSACTION_REJECTED"] },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "transaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "portfolioId", "securityId", "side", "quantity", "price", "occurredAt"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "portfolioId": { "type": "string", "format": "uuid" },
+        "securityId": { "type": "string", "format": "uuid" },
+        "side": { "enum": ["BUY", "SELL"] },
+        "quantity": { "type": "number", "exclusiveMinimum": 0 },
+        "price": { "type": "number", "exclusiveMinimum": 0 },
+        "occurredAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
+
